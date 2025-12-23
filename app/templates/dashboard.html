@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+    <h2>Welcome, {{ current_user.username }}!</h2>
+
+    <h3>Your Projects</h3>
+    <ul>
+        {% for project in projects %}
+            <li>{{ project.name }}</li>
+        {% else %}
+            <li>You have no projects.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Your Activities</h3>
+    <ul>
+        {% for activity in activities %}
+            <li>{{ activity.description }}</li>
+        {% else %}
+            <li>You have no activities.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
